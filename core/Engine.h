@@ -1,32 +1,18 @@
 #pragma once
 
-#include <android_native_app_glue.h>
-#include "../graphics/Renderer.h"
-#include "../world/World.h"
-
-namespace SGE {
+namespace sge {
 
 class Engine {
 public:
-    void initialize(android_app* app);
-    void update();
-    void shutdown();
+    Engine();
+    ~Engine();
 
-    static int32_t input(
-        android_app* app,
-        AInputEvent* event
-    );
-
-    static void command(
-        android_app* app,
-        int32_t cmd
-    );
+    void Start();
+    void Stop();
+    bool IsRunning() const;
 
 private:
-    Renderer renderer;
-    World world;
-
-    bool initialized = false;
+    bool m_Running;
 };
 
-}
+} // namespace sge
