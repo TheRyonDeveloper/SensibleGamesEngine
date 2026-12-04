@@ -1,4 +1,3 @@
-#include "Engine.h"
 #include <android/log.h>
 
 #define LOG_TAG "SGE"
@@ -6,29 +5,35 @@
 
 namespace sge {
 
-Engine::Engine() : m_Running(false) {
-    LOGI("SGE Engine created");
-}
+class Engine {
+public:
+    Engine() : m_Running(false) {
+        LOGI("SGE Engine created");
+    }
 
-Engine::~Engine() {
-    Stop();
-    LOGI("SGE Engine destroyed");
-}
+    ~Engine() {
+        Stop();
+        LOGI("SGE Engine destroyed");
+    }
 
-void Engine::Start() {
-    if (m_Running) return;
-    m_Running = true;
-    LOGI("SGE Engine started");
-}
+    void Start() {
+        if (m_Running) return;
+        m_Running = true;
+        LOGI("SGE Engine started");
+    }
 
-void Engine::Stop() {
-    if (!m_Running) return;
-    m_Running = false;
-    LOGI("SGE Engine stopped");
-}
+    void Stop() {
+        if (!m_Running) return;
+        m_Running = false;
+        LOGI("SGE Engine stopped");
+    }
 
-bool Engine::IsRunning() const {
-    return m_Running;
-}
+    bool IsRunning() const {
+        return m_Running;
+    }
+
+private:
+    bool m_Running;
+};
 
 } // namespace sge
